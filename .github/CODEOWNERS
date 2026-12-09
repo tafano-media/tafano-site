@@ -1,0 +1,12 @@
+# Changes to CI, security headers, redirects, the CMS and dependencies need
+# Ahmed's review (Section 13.4).
+/.github/              @wobzee-svg
+/public/_headers       @wobzee-svg
+/public/_redirects     @wobzee-svg
+/cms/                  @wobzee-svg
+/package.json          @wobzee-svg
+/pnpm-lock.yaml        @wobzee-svg
+/pnpm-workspace.yaml   @wobzee-svg
+/.npmrc                @wobzee-svg
+/astro.config.mjs      @wobzee-svg
+/scripts/              @wobzee-svg

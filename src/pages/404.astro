@@ -1,0 +1,14 @@
+---
+import DivisionGrid from '../components/DivisionGrid.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page not found" description="We couldn't find that page." noindex>
+  <section class="section">
+    <div class="container">
+      <h1>We couldn't find that page</h1>
+      <p class="lede">It may have moved. Try the <a href="/">homepage</a>, the <a href="/blog/">latest articles</a>, or one of our divisions.</p>
+      <DivisionGrid />
+    </div>
+  </section>
+</BaseLayout>

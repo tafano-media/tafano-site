@@ -1,0 +1,127 @@
+# Sveltia CMS configuration for Tafano.
+# Login: GitHub fine-grained personal access token (tafano-site only,
+# Contents + Pull requests read/write, 90-day expiry). See Section 13.7.
+backend:
+  name: github
+  repo: tafano-media/tafano-site
+  branch: main
+# Every change becomes a pull request that CI must pass and Ahmed approves.
+# Nothing the CMS saves goes straight to main.
+publish_mode: editorial_workflow
+
+site_url: https://www.tafano.co.uk
+display_url: https://www.tafano.co.uk
+
+# Global media library. Collections below store images next to each entry
+# (media_folder: '') so Astro can optimise them via relative paths.
+media_folder: src/assets/uploads
+public_folder: /src/assets/uploads
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: publications
+    label: Publications
+    label_singular: Publication
+    folder: src/content/publications
+    media_folder: ''
+    public_folder: ''
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{slug}}'
+    summary: '{{title}} ({{division}})'
+    sortable_fields: [pubDate, title, division]
+    view_filters:
+      - { label: Health & Medical, field: division, pattern: health }
+      - { label: Tech, field: division, pattern: tech }
+      - { label: Gaming, field: division, pattern: gaming }
+      - { label: Film & TV, field: division, pattern: film-tv }
+      - { label: Books & Writing, field: division, pattern: books-writing }
+      - { label: Community, field: division, pattern: community }
+      - { label: Travel, field: division, pattern: travel }
+      - { label: Cooking, field: division, pattern: cooking }
+      - { label: Children, field: division, pattern: children }
+      - { label: Arts & Crafts, field: division, pattern: arts-crafts }
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: description, label: Summary (max 200 characters), widget: text, pattern: ['^[\s\S]{1,200}$', 'Keep it under 200 characters'] }
+      - name: division
+        label: Division
+        widget: select
+        options:
+          - { label: Health & Medical, value: health }
+          - { label: Tech, value: tech }
+          - { label: Gaming, value: gaming }
+          - { label: Film & TV, value: film-tv }
+          - { label: Books & Writing, value: books-writing }
+          - { label: Community, value: community }
+          - { label: Travel, value: travel }
+          - { label: Cooking, value: cooking }
+          - { label: Children, value: children }
+          - { label: Arts & Crafts, value: arts-crafts }
+      - name: media_type
+        label: Type
+        widget: select
+        default: article
+        options: [article, guide, review, interview, book, film, game, video]
+      - { name: author, label: Author, widget: relation, collection: creators, value_field: '{{slug}}', search_fields: [name], display_fields: [name], required: false }
+      - { name: pubDate, label: Publish date, widget: datetime, format: YYYY-MM-DD, time_format: false }
+      - { name: updatedDate, label: Updated date, widget: datetime, format: YYYY-MM-DD, time_format: false, required: false }
+      - { name: heroImage, label: Hero image, widget: image, required: false, accept: 'image/jpeg,image/png,image/webp' }
+      - { name: heroAlt, label: Hero image description (alt text), widget: string, required: false }
+      - { name: tags, label: Tags, widget: list, required: false }
+      - { name: draft, label: Draft (hidden from the site), widget: boolean, default: false }
+      - { name: body, label: Body, widget: markdown }
+
+  - name: creators
+    label: Creators
+    label_singular: Creator
+    folder: src/content/creators
+    media_folder: ''
+    public_folder: ''
+    extension: md
+    format: frontmatter
+    create: true
+    identifier_field: name
+    slug: '{{name}}'
+    fields:
+      - { name: name, label: Name, widget: string }
+      - { name: bio, label: Short bio, widget: text, required: false }
+      - { name: avatar, label: Photo, widget: image, required: false, accept: 'image/jpeg,image/png,image/webp' }
+      - name: divisions
+        label: Divisions
+        widget: select
+        multiple: true
+        required: false
+        options: [health, tech, gaming, film-tv, books-writing, community, travel, cooking, children, arts-crafts]
+      - { name: patreon, label: Patreon URL, widget: string, required: false, pattern: ['^https://(www\.)?patreon\.com/', 'Must be a patreon.com link'] }
+      - { name: body, label: Profile, widget: markdown, required: false }
+
+  - name: divisionPages
+    label: Division pages
+    folder: src/content/divisions
+    media_folder: ''
+    public_folder: ''
+    extension: md
+    format: frontmatter
+    create: false
+    delete: false
+    identifier_field: title
+    fields:
+      - { name: division, label: Division, widget: hidden }
+      - { name: title, label: Page title (browser tab and search results), widget: string }
+      - { name: description, label: Search description (max 200 characters), widget: text }
+      - { name: heroHeading, label: Banner heading, widget: string }
+      - { name: heroImage, label: Banner image, widget: image, accept: 'image/jpeg,image/png,image/webp' }
+      - { name: heroAlt, label: Banner image description, widget: string, required: false }
+      - name: gallery
+        label: Gallery
+        widget: list
+        required: false
+        fields:
+          - { name: image, label: Image, widget: image, accept: 'image/jpeg,image/png,image/webp' }
+          - { name: alt, label: Description, widget: string, required: false }
+      - { name: body, label: Page text, widget: markdown }

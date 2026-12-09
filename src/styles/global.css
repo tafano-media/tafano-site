@@ -1,0 +1,105 @@
+/*
+  Tafano design system: global tokens and base styles.
+  Brand colours come from the logo purple already used on tafano.co.uk.
+  Each division sets --accent on its page wrapper (see DivisionTheme),
+  so re-theming a division means changing one hex in src/data/divisions.ts.
+*/
+@import '@fontsource-variable/inter';
+
+:root {
+  --brand: #8e297f;
+  --brand-dark: #711e64;
+  --brand-tint: #f6e4f3;
+  --ink: #1a1420;
+  --ink-soft: #4a4152;
+  --paper: #ffffff;
+  --paper-soft: #faf7fb;
+  --line: #e6dfe9;
+  --accent: var(--brand);
+
+  --font: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --step--1: clamp(0.85rem, 0.82rem + 0.15vw, 0.95rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --step-1: clamp(1.2rem, 1.12rem + 0.4vw, 1.45rem);
+  --step-2: clamp(1.45rem, 1.3rem + 0.75vw, 1.9rem);
+  --step-3: clamp(1.75rem, 1.5rem + 1.25vw, 2.6rem);
+  --step-4: clamp(2.1rem, 1.7rem + 2vw, 3.4rem);
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --space-6: 6rem;
+
+  --radius: 0.75rem;
+  --shadow: 0 1px 2px rgb(26 20 32 / 6%), 0 8px 24px rgb(26 20 32 / 8%);
+  --max: 72rem;
+  --measure: 42rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--step-0);
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+main { flex: 1; }
+
+h1, h2, h3, h4 { line-height: 1.15; margin: 0 0 var(--space-2); letter-spacing: -0.015em; font-weight: 750; }
+h1 { font-size: var(--step-4); }
+h2 { font-size: var(--step-3); }
+h3 { font-size: var(--step-2); }
+h4 { font-size: var(--step-1); }
+p { margin: 0 0 var(--space-2); }
+
+a { color: var(--accent); text-underline-offset: 0.15em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+img { max-width: 100%; height: auto; display: block; }
+
+.container { width: min(100% - 2 * var(--space-3), var(--max)); margin-inline: auto; }
+.narrow { width: min(100% - 2 * var(--space-3), var(--measure)); margin-inline: auto; }
+.section { padding-block: var(--space-5); }
+.section--tint { background: var(--paper-soft); }
+.eyebrow { text-transform: uppercase; letter-spacing: 0.08em; font-size: var(--step--1); font-weight: 700; color: var(--accent); margin-bottom: var(--space-1); }
+.lede { font-size: var(--step-1); color: var(--ink-soft); max-width: var(--measure); }
+.muted { color: var(--ink-soft); }
+
+.skip-link { position: absolute; left: -999px; top: 0; background: var(--ink); color: #fff; padding: var(--space-1) var(--space-2); z-index: 10; }
+.skip-link:focus { left: var(--space-2); }
+
+.button {
+  display: inline-block; padding: 0.75rem 1.4rem; border-radius: 999px;
+  background: var(--accent); color: #fff; text-decoration: none; font-weight: 650;
+  border: 2px solid var(--accent);
+}
+.button:hover { filter: brightness(1.12); }
+.button--ghost { background: transparent; color: var(--accent); }
+
+.grid { display: grid; gap: var(--space-3); }
+.grid--3 { grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); }
+.grid--4 { grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); }
+
+/* Long-form text (markdown) */
+.prose { max-width: var(--measure); }
+.prose h2 { font-size: var(--step-2); margin-top: var(--space-4); }
+.prose h3 { font-size: var(--step-1); margin-top: var(--space-3); }
+.prose ul, .prose ol { padding-left: 1.25rem; margin: 0 0 var(--space-2); }
+.prose li { margin-bottom: 0.4rem; }
+.prose blockquote { margin: var(--space-3) 0; padding-left: var(--space-2); border-left: 4px solid var(--accent); color: var(--ink-soft); }
+.prose img { border-radius: var(--radius); margin-block: var(--space-3); }
+.prose table { border-collapse: collapse; width: 100%; margin-block: var(--space-3); }
+.prose th, .prose td { border: 1px solid var(--line); padding: 0.5rem 0.75rem; text-align: left; }
+
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

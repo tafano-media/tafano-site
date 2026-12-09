@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { getDivision } from '../data/divisions';
+import FormattedDate from './FormattedDate.astro';
+
+interface Props { entry: CollectionEntry<'publications'>; showDivision?: boolean }
+const { entry, showDivision = false } = Astro.props;
+const d = getDivision(entry.data.division);
+const href = `/${d.path}/${entry.id}/`;
+---
+
+<article class={`card theme-${d.key}`}>
+  {entry.data.heroImage && (
+    <a href={href} tabindex="-1" aria-hidden="true">
+      <Image src={entry.data.heroImage} alt="" width={640} height={360} />
+    </a>
+  )}
+  <div class="body">
+    {showDivision && <p class="eyebrow">{d.shortName}</p>}
+    <h3><a href={href}>{entry.data.title}</a></h3>
+    <p class="muted">{entry.data.description}</p>
+    <p class="date"><FormattedDate date={entry.data.pubDate} /></p>
+  </div>
+</article>
+
+<style>
+  .card { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+  .card :global(img) { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .body { padding: var(--space-3); }
+  h3 { font-size: var(--step-1); margin-bottom: 0.5rem; }
+  h3 a { color: var(--ink); text-decoration: none; }
+  h3 a:hover { color: var(--accent); text-decoration: underline; }
+  .date { font-size: var(--step--1); color: var(--ink-soft); margin: 0; }
+</style>

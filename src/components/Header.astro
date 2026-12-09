@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import { divisions } from '../data/divisions';
+const path = Astro.url.pathname;
+---
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a href="/" class="brand" aria-label="Tafano home">
+      <Image src={logo} alt="" width={52} height={52} loading="eager" />
+      <span>Tafano</span>
+    </a>
+    <details class="menu">
+      <summary><span class="visually-hidden">Open </span>Menu</summary>
+      <nav aria-label="Primary">
+        <ul class="links">
+          <li><a href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a></li>
+          <li><a href="/blog/" aria-current={path.startsWith('/blog/') ? 'page' : undefined}>Articles</a></li>
+          <li><a href="/about-us/" aria-current={path === '/about-us/' ? 'page' : undefined}>About</a></li>
+          <li><a href="/contact-us/" aria-current={path === '/contact-us/' ? 'page' : undefined}>Contact</a></li>
+        </ul>
+        <p class="divisions-label">Divisions</p>
+        <ul class="divisions">
+          {divisions.map((d) => (
+            <li class={`theme-${d.key}`}>
+              <a href={`/${d.path}/`} aria-current={path.startsWith(`/${d.path}/`) ? 'page' : undefined}>
+                <span class="dot" aria-hidden="true"></span>{d.shortName}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<style>
+  .site-header { background: var(--brand); color: #fff; position: relative; z-index: 5; }
+  .bar { display: flex; align-items: center; justify-content: space-between; padding-block: 0.6rem; }
+  .brand { display: flex; align-items: center; gap: 0.75rem; color: #fff; text-decoration: none; font-weight: 800; font-size: var(--step-1); letter-spacing: -0.01em; }
+  .brand :global(img) { border-radius: 50%; background: #fff; }
+  .menu summary { list-style: none; cursor: pointer; padding: 0.5rem 1rem; border: 2px solid rgb(255 255 255 / 60%); border-radius: 999px; font-weight: 650; }
+  .menu summary::-webkit-details-marker { display: none; }
+  .menu[open] summary { background: #fff; color: var(--brand-dark); }
+  .menu nav { position: absolute; right: var(--space-3); top: calc(100% - 0.25rem); background: #fff; color: var(--ink); border-radius: var(--radius); box-shadow: var(--shadow); padding: var(--space-3); width: min(24rem, calc(100vw - 2 * var(--space-3))); }
+  ul { list-style: none; margin: 0; padding: 0; }
+  .links { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem; margin-bottom: var(--space-2); }
+  .links a, .divisions a { display: flex; align-items: center; gap: 0.6rem; padding: 0.45rem 0.6rem; border-radius: 0.5rem; text-decoration: none; color: var(--ink); font-weight: 550; }
+  .links a:hover, .divisions a:hover, a[aria-current='page'] { background: var(--brand-tint); }
+  .divisions-label { font-size: var(--step--1); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); font-weight: 700; margin: 0 0 0.25rem; padding-top: var(--space-2); border-top: 1px solid var(--line); }
+  .divisions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.15rem; }
+  .dot { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--accent); flex: none; }
+</style>

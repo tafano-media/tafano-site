@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+*.xml.bak
+*.sql
+*.wpress
+/tafano-ionos-backup/
+/backups/
+*.xml
+!public/**/*.xml
+.lighthouseci/
+.DS_Store
+Thumbs.db
+dist-cms/

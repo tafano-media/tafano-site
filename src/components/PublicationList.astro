@@ -1,0 +1,24 @@
+---
+// Lists publications from the CMS collection. Filtering is by the
+// `division` field only: no hand-picked or hardcoded lists (Section 0).
+import { getCollection } from 'astro:content';
+import type { DivisionKey } from '../data/divisions';
+import PublicationCard from './PublicationCard.astro';
+
+interface Props { division?: DivisionKey; limit?: number; emptyText?: string }
+const { division, limit, emptyText = 'New articles are on the way. Check back soon.' } = Astro.props;
+const all = await getCollection('publications', ({ data }) => !data.draft && (!division || data.division === division));
+const items = all.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()).slice(0, limit);
+---
+
+{items.length > 0 ? (
+  <div class="grid grid--3">
+    {items.map((entry) => <PublicationCard entry={entry} showDivision={!division} />)}
+  </div>
+) : (
+  <p class="empty">{emptyText}</p>
+)}
+
+<style>
+  .empty { padding: var(--space-4); border: 2px dashed var(--line); border-radius: var(--radius); text-align: center; color: var(--ink-soft); }
+</style>

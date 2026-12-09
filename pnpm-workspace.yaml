@@ -1,0 +1,7 @@
+# Supply-chain policy (Section 13.4 / 13.10)
+# - Never install a package version published less than 7 days ago.
+# - Dependency lifecycle (install) scripts are blocked; only the
+#   allow-list below may run them, and each entry must be reviewed.
+minimumReleaseAge: 10080
+onlyBuiltDependencies: []
+strictDepBuilds: false

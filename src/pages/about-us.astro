@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import about from '../assets/images/home/about.jpg';
+---
+
+<BaseLayout title="About Tafano" description="Why Tafano exists: an independent, creator-first publishing platform with decentralised creator identities and a shared back office." image={about}>
+  <section class="section">
+    <div class="container cols">
+      <div class="prose">
+        <p class="eyebrow">About</p>
+        <h1>A new home for creators</h1>
+        <p class="lede">Tafano is an independent digital publishing platform built around the people who make the work.</p>
+        <h2>Our story and vision</h2>
+        <p>
+          Tafano was founded to rethink digital publishing with creators at the centre. Each of our ten divisions, from
+          Health &amp; Medical to Arts &amp; Crafts, has its own identity and tone of voice. Behind them sits one shared
+          back office for publishing, legal frameworks and monetisation, so creators can focus on the work itself.
+        </p>
+        <h2>Creator equity</h2>
+        <p>
+          We think contributors should share in the value they help create. Tafano's model links what creators earn to
+          how their work is read, and we will publish exactly how that works as it launches.
+        </p>
+        <h2>Work with us</h2>
+        <p>
+          Writers, filmmakers, makers, developers and practitioners are welcome. <a href="/contact-us/">Get in touch</a>
+          to find out more.
+        </p>
+      </div>
+      <Image src={about} alt="" width={480} height={480} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .cols { display: grid; gap: var(--space-4); align-items: start; }
+  @media (min-width: 56rem) { .cols { grid-template-columns: 1.6fr 1fr; } }
+  .cols :global(img) { border-radius: var(--radius); box-shadow: var(--shadow); }
+</style>

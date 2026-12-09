@@ -1,0 +1,47 @@
+---
+import { COMPANY } from '../consts';
+import { divisions } from '../data/divisions';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container cols">
+    <div>
+      <p class="name">Tafano</p>
+      <p>An independent, creator-first publishing platform.</p>
+      <p><a href="/rss.xml">RSS feed</a></p>
+    </div>
+    <nav aria-label="Divisions">
+      <p class="head">Divisions</p>
+      <ul>
+        {divisions.map((d) => <li><a href={`/${d.path}/`}>{d.shortName}</a></li>)}
+      </ul>
+    </nav>
+    <nav aria-label="Company">
+      <p class="head">Company</p>
+      <ul>
+        <li><a href="/about-us/">About</a></li>
+        <li><a href="/contact-us/">Contact</a></li>
+        <li><a href="/legal-notice/">Legal notice</a></li>
+        <li><a href="/privacy-policy/">Privacy policy</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container legal">
+    <p>
+      © {year} {COMPANY.name}. Registered in {COMPANY.jurisdiction}, company number {COMPANY.number}.
+      Registered office: {COMPANY.registeredOffice}.
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--ink); color: #e9e3ec; padding-block: var(--space-5) var(--space-3); margin-top: var(--space-5); font-size: var(--step--1); }
+  .site-footer a { color: #fff; }
+  .cols { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
+  .name { font-weight: 800; font-size: var(--step-1); color: #fff; }
+  .head { font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: 0.08em; }
+  ul { list-style: none; margin: 0; padding: 0; columns: 2; }
+  li { margin-bottom: 0.35rem; }
+  .legal { border-top: 1px solid rgb(255 255 255 / 15%); margin-top: var(--space-4); padding-top: var(--space-3); color: #c9bfd0; }
+</style>
