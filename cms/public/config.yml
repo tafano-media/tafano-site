@@ -3,7 +3,7 @@
 # Contents + Pull requests read/write, 90-day expiry). See Section 13.7.
 backend:
   name: github
-  repo: tafano/tafano-site
+  repo: tafano-media/tafano-site
   branch: main
 # Every change becomes a pull request that CI must pass and Ahmed approves.
 # Nothing the CMS saves goes straight to main.
