@@ -1,0 +1,61 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, getEntry, render } from 'astro:content';
+import FormattedDate from '../../components/FormattedDate.astro';
+import { getDivision } from '../../data/divisions';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('publications', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { division: getDivision(post.data.division).path, slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const d = getDivision(post.data.division);
+const author = post.data.author ? await getEntry(post.data.author) : undefined;
+const { Content } = await render(post);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.pubDate.toISOString(),
+  dateModified: (post.data.updatedDate ?? post.data.pubDate).toISOString(),
+  author: author ? { '@type': 'Person', name: author.data.name } : { '@type': 'Organization', name: 'Tafano' },
+  publisher: { '@type': 'Organization', name: 'Tafano' },
+  articleSection: d.shortName,
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
+};
+---
+
+<BaseLayout title={post.data.title} description={post.data.description} image={post.data.heroImage} theme={d.key} jsonLd={jsonLd}>
+  <article class="section">
+    <header class="narrow head">
+      <p class="eyebrow"><a href={`/${d.path}/`}>{d.shortName}</a></p>
+      <h1>{post.data.title}</h1>
+      <p class="lede">{post.data.description}</p>
+      <p class="meta">
+        {author && <span>By {author.data.name} · </span>}
+        <FormattedDate date={post.data.pubDate} />
+        {post.data.updatedDate && <span> · Updated <FormattedDate date={post.data.updatedDate} /></span>}
+      </p>
+    </header>
+    {post.data.heroImage && (
+      <div class="container hero"><Image src={post.data.heroImage} alt={post.data.heroAlt ?? ''} width={1100} /></div>
+    )}
+    <div class="narrow prose"><Content /></div>
+    <footer class="narrow more">
+      <a class="button" href={`/${d.path}/`}>More from {d.shortName}</a>
+    </footer>
+  </article>
+</BaseLayout>
+
+<style>
+  .head { margin-bottom: var(--space-4); }
+  .meta { color: var(--ink-soft); font-size: var(--step--1); }
+  .hero :global(img) { border-radius: var(--radius); margin: 0 auto var(--space-4); }
+  .more { margin-top: var(--space-4); padding-top: var(--space-3); border-top: 1px solid var(--line); }
+</style>

@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { COMPANY, CONTACT_EMAIL } from '../consts';
+---
+
+<BaseLayout title="Contact Tafano" description="How to contact Tafano about creating with us, partnerships, or anything else.">
+  <section class="section">
+    <div class="narrow prose">
+      <h1>Contact us</h1>
+      <p class="lede">Questions about creating with Tafano, partnerships, or something you've read? We'd like to hear from you.</p>
+      {CONTACT_EMAIL ? (
+        <p>Email us at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> and we'll reply as soon as we can.</p>
+      ) : (
+        <p>A dedicated contact address is being set up. In the meantime you can write to us at our registered office.</p>
+      )}
+      <h2>Postal address</h2>
+      <p>{COMPANY.name}<br />{COMPANY.registeredOffice}</p>
+      <h2>Keep exploring</h2>
+      <p><a href="/">Back to the homepage</a> or browse the <a href="/blog/">latest articles</a>.</p>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,14 @@
+---
+import PublicationList from '../../components/PublicationList.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Articles" description="The latest articles, guides and reviews from every Tafano division.">
+  <section class="section">
+    <div class="container">
+      <h1>Articles</h1>
+      <p class="lede">The latest from all ten divisions, newest first.</p>
+      <PublicationList />
+    </div>
+  </section>
+</BaseLayout>

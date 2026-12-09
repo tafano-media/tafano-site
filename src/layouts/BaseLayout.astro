@@ -1,0 +1,30 @@
+---
+import type { ImageMetadata } from 'astro';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: ImageMetadata;
+  theme?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>;
+}
+const { theme, ...head } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <BaseHead {...head} />
+  </head>
+  <body class={theme ? `theme-${theme}` : undefined}>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

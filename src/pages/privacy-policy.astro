@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { COMPANY, CONTACT_EMAIL } from '../consts';
+const updated = '9 December 2026';
+---
+
+<BaseLayout title="Privacy policy" description="How Tafano handles personal data on this website.">
+  <section class="section">
+    <div class="narrow prose">
+      <h1>Privacy policy</h1>
+      <p class="muted">Last updated {updated}</p>
+
+      <h2>Who we are</h2>
+      <p>
+        The data controller for this website is {COMPANY.name} (company number {COMPANY.number}), {COMPANY.registeredOffice}.
+        {CONTACT_EMAIL ? <>You can contact us about privacy at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</> : <>You can contact us about privacy by post at that address.</>}
+      </p>
+
+      <h2>The short version</h2>
+      <ul>
+        <li>This website has no accounts, no contact forms, no advertising and no analytics.</li>
+        <li>It sets no cookies and loads nothing from third-party services.</li>
+        <li>If you email us, we use your message only to reply to you.</li>
+      </ul>
+
+      <h2>What we collect and why</h2>
+      <h3>Website hosting</h3>
+      <p>
+        The site is hosted by Cloudflare, Inc. When you visit, Cloudflare processes technical data such as your IP address,
+        browser type and the pages requested, in order to deliver the site and protect it from attacks. This is necessary
+        for our legitimate interest in running a secure website. Cloudflare acts as our processor and may process data
+        outside the UK under appropriate safeguards.
+      </p>
+      <h3>Emails you send us</h3>
+      <p>
+        If you contact us, we process your name, email address and anything you choose to tell us, so we can respond. The
+        lawful basis is our legitimate interest in answering enquiries. We keep correspondence for up to two years unless
+        it becomes part of an ongoing working relationship.
+      </p>
+
+      <h2>Cookies</h2>
+      <p>This website does not set any cookies. If that changes, we'll update this policy and ask for your consent where the law requires it.</p>
+
+      <h2>Links to other sites</h2>
+      <p>Links to other websites, such as Amazon, are covered by those sites' own privacy policies once you follow them.</p>
+
+      <h2>Your rights</h2>
+      <p>
+        Under UK data protection law you have the right to access, correct or delete your personal data, to object to or
+        restrict how we use it, and to data portability. To use any of these rights, contact us using the details above.
+      </p>
+      <p>
+        You can also complain to the Information Commissioner's Office (ICO) at
+        <a href="https://ico.org.uk/make-a-complaint/" rel="noopener">ico.org.uk</a> or on 0303 123 1113.
+      </p>
+
+      <h2>Changes</h2>
+      <p>We'll post any changes to this policy on this page and update the date above.</p>
+    </div>
+  </section>
+</BaseLayout>

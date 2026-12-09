@@ -1,0 +1,13 @@
+# Changes to CI, security headers, redirects, the CMS and dependencies need
+# Ahmed's review (Section 13.4). Replace OWNER with Ahmed's GitHub username
+# when the repository is created at Gate 2.
+/.github/              @OWNER
+/public/_headers       @OWNER
+/public/_redirects     @OWNER
+/cms/                  @OWNER
+/package.json          @OWNER
+/pnpm-lock.yaml        @OWNER
+/pnpm-workspace.yaml   @OWNER
+/.npmrc                @OWNER
+/astro.config.mjs      @OWNER
+/scripts/              @OWNER

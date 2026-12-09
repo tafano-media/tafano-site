@@ -1,0 +1,36 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { divisions } from '../data/divisions';
+
+const tiles = import.meta.glob<{ default: ImageMetadata }>('../assets/images/home/tile-*.jpg', { eager: true });
+const tileFor = (key: string) => tiles[`../assets/images/home/tile-${key}.jpg`]?.default;
+---
+
+<ul class="grid grid--4 tiles">
+  {divisions.map((d) => {
+    const img = tileFor(d.key);
+    return (
+      <li class={`tile theme-${d.key}`}>
+        <a href={`/${d.path}/`}>
+          {img && <Image src={img} alt="" width={480} height={300} />}
+          <span class="label">
+            <strong>{d.shortName}</strong>
+            <span>{d.tagline}</span>
+          </span>
+        </a>
+      </li>
+    );
+  })}
+</ul>
+
+<style>
+  .tiles { list-style: none; margin: 0; padding: 0; }
+  .tile a { display: flex; flex-direction: column; height: 100%; text-decoration: none; color: var(--ink); background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); transition: transform 0.15s ease; }
+  @media (prefers-reduced-motion: reduce) { .tile a { transition: none; } }
+  .tile a:hover { transform: translateY(-3px); }
+  .tile :global(img) { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+  .label { display: block; padding: var(--space-2) var(--space-2) var(--space-3); border-top: 5px solid var(--accent); flex: 1; }
+  strong { display: block; font-size: var(--step-1); color: var(--accent); margin-bottom: 0.25rem; }
+  .label span { font-size: var(--step--1); color: var(--ink-soft); }
+</style>

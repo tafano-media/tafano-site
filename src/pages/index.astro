@@ -1,0 +1,96 @@
+---
+import { Image } from 'astro:assets';
+import DivisionGrid from '../components/DivisionGrid.astro';
+import PublicationList from '../components/PublicationList.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import featuredBook from '../assets/images/home/featured-book.png';
+import platform from '../assets/images/home/platform.jpg';
+import { COMPANY, SITE_DESCRIPTION } from '../consts';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Tafano',
+  legalName: COMPANY.name,
+  url: 'https://www.tafano.co.uk/',
+  description: SITE_DESCRIPTION,
+};
+---
+
+<BaseLayout title="Tafano: independent, creator-first publishing" description={SITE_DESCRIPTION} jsonLd={jsonLd}>
+  <section class="hero">
+    <div class="container hero-inner">
+      <div>
+        <p class="eyebrow">Ten divisions. One home for creators.</p>
+        <h1>Empowering creators across every kind of story</h1>
+        <p class="lede">
+          Tafano is an independent publishing platform where each division has its own voice, and creators share
+          one back office for publishing, legal and monetisation.
+        </p>
+        <p class="ctas">
+          <a class="button" href="#divisions">Explore the divisions</a>
+          <a class="button button--ghost" href="/about-us/">How Tafano works</a>
+        </p>
+      </div>
+      <Image src={platform} alt="" width={560} height={560} loading="eager" class="hero-img" />
+    </div>
+  </section>
+
+  <section class="section" id="divisions" aria-labelledby="divisions-h">
+    <div class="container">
+      <p class="eyebrow">Explore</p>
+      <h2 id="divisions-h">All ten divisions</h2>
+      <p class="lede">Pick a division for creator spotlights, deep dives and practical guides.</p>
+      <DivisionGrid />
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-labelledby="latest-h">
+    <div class="container">
+      <p class="eyebrow">Latest</p>
+      <h2 id="latest-h">New on Tafano</h2>
+      <PublicationList limit={6} emptyText="The first articles are being written now. Explore the divisions above in the meantime." />
+    </div>
+  </section>
+
+  <section class="section theme-books-writing" aria-labelledby="featured-h">
+    <div class="container featured">
+      <Image src={featuredBook} alt="Cover of Burning Bridges by Dr A B Welby" width={420} />
+      <div>
+        <p class="eyebrow">Featured read</p>
+        <h2 id="featured-h">Burning Bridges: The Art of Walking Away Like a Boss</h2>
+        <p>
+          By A B Welby. A sharp, honest look at knowing when to walk away, and how to do it with your head held high.
+        </p>
+        <p><a class="button" href="https://www.amazon.co.uk/dp/B0DY3BQH5H" rel="noopener">Available on Amazon</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-labelledby="why-h">
+    <div class="container">
+      <p class="eyebrow">For creators</p>
+      <h2 id="why-h">How Tafano works</h2>
+      <div class="grid grid--4 why">
+        <div><h3>Your own identity</h3><p>Each division and creator keeps a distinct voice and brand on the front end.</p></div>
+        <div><h3>Many kinds of work</h3><p>Books, film, games, guides and more, published in one consistent system.</p></div>
+        <div><h3>A shared back office</h3><p>Publishing, legal and monetisation are handled once, centrally, so creators can focus on the work.</p></div>
+        <div><h3>A share in the value</h3><p>Tafano is designed so contributors share in what they help build. Details will be published as the model launches.</p></div>
+      </div>
+      <p><a href="/contact-us/">Interested in creating with Tafano? Get in touch.</a></p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero { background: linear-gradient(160deg, var(--brand-tint), #fff 70%); padding-block: var(--space-5); }
+  .hero-inner { display: grid; gap: var(--space-4); align-items: center; grid-template-columns: 1fr; }
+  @media (min-width: 52rem) { .hero-inner { grid-template-columns: 1.2fr 1fr; } }
+  @media (max-width: 51.99rem) { .hero :global(.hero-img) { display: none; } }
+  .hero :global(.hero-img) { border-radius: 50%; box-shadow: var(--shadow); width: min(100%, 28rem); justify-self: center; }
+  .ctas { display: flex; gap: var(--space-2); flex-wrap: wrap; margin-top: var(--space-3); }
+  .featured { display: grid; gap: var(--space-4); align-items: center; grid-template-columns: 1fr; }
+  @media (min-width: 48rem) { .featured { grid-template-columns: minmax(14rem, 22rem) 1fr; } }
+  .featured :global(img) { border-radius: var(--radius); box-shadow: var(--shadow); }
+  .why h3 { font-size: var(--step-1); color: var(--brand-dark); }
+</style>

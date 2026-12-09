@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { COMPANY, CONTACT_EMAIL } from '../consts';
+---
+
+<BaseLayout title="Legal notice" description="Company information and terms of use for the Tafano website.">
+  <section class="section">
+    <div class="narrow prose">
+      <h1>Legal notice</h1>
+      <h2>Who runs this website</h2>
+      <p>
+        This website, www.tafano.co.uk, is operated by <strong>{COMPANY.name}</strong>, a private company limited by shares,
+        registered in {COMPANY.jurisdiction} under company number <strong>{COMPANY.number}</strong>.
+      </p>
+      <p>Registered office: {COMPANY.registeredOffice}.</p>
+      {CONTACT_EMAIL && <p>Email: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>}
+
+      <h2>Using this website</h2>
+      <p>
+        Content on this site is published for general information. It is not professional advice. In particular, nothing
+        in Tafano Health &amp; Medical is medical advice: always consult a qualified healthcare professional about your
+        own health.
+      </p>
+      <p>
+        We work to keep content accurate and up to date, but we can't guarantee it is complete or current. To the extent
+        permitted by law, we are not liable for loss arising from reliance on it. Nothing here limits liability that
+        cannot be limited under the law of England and Wales.
+      </p>
+
+      <h2>Copyright</h2>
+      <p>
+        Unless stated otherwise, the content of this website is © {COMPANY.name} or the individual creators credited.
+        You may share links freely. Please ask before reproducing articles or images.
+      </p>
+
+      <h2>Links and affiliate disclosure</h2>
+      <p>
+        We link to other websites we think are useful. We aren't responsible for their content. Some links may be
+        affiliate links, which means we may earn a commission if you buy through them, at no extra cost to you. Articles
+        that contain affiliate links say so.
+      </p>
+
+      <h2>Governing law</h2>
+      <p>These terms are governed by the law of England and Wales.</p>
+    </div>
+  </section>
+</BaseLayout>
