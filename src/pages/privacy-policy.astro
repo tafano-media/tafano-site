@@ -4,58 +4,207 @@ import { COMPANY, CONTACT_EMAIL } from '../consts';
 const updated = '9 December 2026';
 ---
 
-<BaseLayout title="Privacy policy" description="How Tafano handles personal data on this website.">
+<BaseLayout title="Privacy policy" description="How Tafano collects, uses and protects personal data, including cookies, advertising and mailing lists.">
   <section class="section">
     <div class="narrow prose">
       <h1>Privacy policy</h1>
       <p class="muted">Last updated {updated}</p>
 
-      <h2>Who we are</h2>
       <p>
-        The data controller for this website is {COMPANY.name} (company number {COMPANY.number}), {COMPANY.registeredOffice}.
-        {CONTACT_EMAIL ? <>You can contact us about privacy at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</> : <>You can contact us about privacy by post at that address.</>}
+        This policy explains how {COMPANY.name} ("Tafano", "we", "us" or "our") collects, uses, shares and protects
+        personal data when you visit this website, contact us, subscribe to our communications or otherwise interact with
+        us. We process personal data in line with the UK General Data Protection Regulation (UK GDPR), the Data Protection
+        Act 2018 and the Privacy and Electronic Communications Regulations 2003 (PECR).
       </p>
 
-      <h2>The short version</h2>
+      <h2>1. Who we are</h2>
+      <p>
+        The data controller is {COMPANY.name}, a private limited company registered in {COMPANY.jurisdiction} under
+        company number {COMPANY.number}, whose registered office is at {COMPANY.registeredOffice}.
+      </p>
+      <p>
+        For any question about this policy or your personal data, contact us at
+        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or write to us at the registered office above.
+      </p>
+
+      <h2>2. Personal data we collect</h2>
+      <p>Depending on how you use the website and our services, we may collect the following categories of personal data:</p>
       <ul>
-        <li>This website has no accounts, no contact forms, no advertising and no analytics.</li>
-        <li>It sets no cookies and loads nothing from third-party services.</li>
-        <li>If you email us, we use your message only to reply to you.</li>
+        <li><strong>Identity and contact data:</strong> your name, email address and any other details you give us.</li>
+        <li><strong>Communications data:</strong> the content of messages, enquiries and submissions you send us, and our replies.</li>
+        <li><strong>Subscription and marketing data:</strong> your mailing-list subscriptions, the topics or divisions you are interested in, and your marketing preferences.</li>
+        <li><strong>Technical data:</strong> IP address, browser type and version, device type, operating system, time-zone setting, referring pages and similar information that your device sends when you visit.</li>
+        <li><strong>Usage data:</strong> information about how you use the website, such as pages viewed, time spent on pages and links clicked.</li>
+        <li><strong>Cookie and advertising data:</strong> cookie identifiers, advertising identifiers and related information, collected only in line with your cookie choices (see section 5).</li>
+        <li><strong>Contributor data:</strong> if you write for or work with Tafano, your name or pen name, biography, profile image, published content and the information needed to manage our relationship with you, including payment details.</li>
+      </ul>
+      <p>
+        We do not knowingly collect special category data (for example, information about your health) through this
+        website. Please do not include such information in messages or forms unless it is necessary.
+      </p>
+
+      <h2>3. How we collect personal data</h2>
+      <ul>
+        <li><strong>Directly from you</strong>, when you email us, complete a contact or enquiry form, subscribe to a mailing list, submit content or correspond with us.</li>
+        <li><strong>Automatically</strong>, when you browse the website, through server logs, cookies and similar technologies.</li>
+        <li><strong>From third parties</strong>, such as analytics providers, advertising partners, membership and payment platforms, and social media platforms, as described in this policy.</li>
       </ul>
 
-      <h2>What we collect and why</h2>
-      <h3>Website hosting</h3>
+      <h2>4. How we use personal data and our lawful bases</h2>
+      <p>We use personal data only where the law allows. The purposes and lawful bases we rely on are:</p>
+      <ul>
+        <li><strong>To operate, secure and maintain the website</strong>, including preventing fraud and abuse. Lawful basis: our legitimate interests in running a safe and reliable website.</li>
+        <li><strong>To respond to enquiries and messages</strong> sent by email or through contact forms. Lawful basis: our legitimate interests in responding to you, or taking steps at your request before entering into a contract.</li>
+        <li><strong>To send newsletters, updates and marketing emails</strong> to people who have subscribed. Lawful basis: your consent, which you can withdraw at any time by using the unsubscribe link in any email or by contacting us.</li>
+        <li><strong>To understand how the website is used and improve it</strong> through analytics. Lawful basis: your consent where non-essential cookies are used; otherwise our legitimate interests.</li>
+        <li><strong>To display advertising</strong> that helps fund the website, including personalised advertising where you have agreed to it. Lawful basis: your consent for personalised advertising and any related cookies; our legitimate interests for non-personalised (contextual) advertising.</li>
+        <li><strong>To manage relationships with contributors and creators</strong>, including publishing their work, attributing content and making payments. Lawful basis: performance of a contract and our legal obligations.</li>
+        <li><strong>To comply with legal and regulatory obligations</strong>, such as keeping accounting records and responding to lawful requests. Lawful basis: legal obligation.</li>
+        <li><strong>To establish, exercise or defend legal claims.</strong> Lawful basis: our legitimate interests.</li>
+      </ul>
       <p>
-        The site is hosted by Cloudflare, Inc. When you visit, Cloudflare processes technical data such as your IP address,
-        browser type and the pages requested, in order to deliver the site and protect it from attacks. This is necessary
-        for our legitimate interest in running a secure website. Cloudflare acts as our processor and may process data
-        outside the UK under appropriate safeguards.
-      </p>
-      <h3>Emails you send us</h3>
-      <p>
-        If you contact us, we process your name, email address and anything you choose to tell us, so we can respond. The
-        lawful basis is our legitimate interest in answering enquiries. We keep correspondence for up to two years unless
-        it becomes part of an ongoing working relationship.
+        Where we rely on legitimate interests, we have balanced those interests against your rights and freedoms. You can
+        ask us for more information about this assessment.
       </p>
 
-      <h2>Cookies</h2>
-      <p>This website does not set any cookies. If that changes, we'll update this policy and ask for your consent where the law requires it.</p>
-
-      <h2>Links to other sites</h2>
-      <p>Links to other websites, such as Amazon, are covered by those sites' own privacy policies once you follow them.</p>
-
-      <h2>Your rights</h2>
+      <h2>5. Cookies and similar technologies</h2>
       <p>
-        Under UK data protection law you have the right to access, correct or delete your personal data, to object to or
-        restrict how we use it, and to data portability. To use any of these rights, contact us using the details above.
+        Cookies are small text files placed on your device. Similar technologies include pixels, tags, local storage and
+        software development kits. We group them as follows:
+      </p>
+      <ul>
+        <li><strong>Strictly necessary:</strong> required for the website to work securely, for example security and load-balancing cookies set by our hosting provider. These do not require consent.</li>
+        <li><strong>Analytics:</strong> help us understand how visitors use the website so we can improve it.</li>
+        <li><strong>Advertising:</strong> used by us and our advertising partners to deliver, measure and, where you agree, personalise adverts.</li>
+        <li><strong>Functional and embedded content:</strong> set by third-party services whose content is embedded on our pages, such as video players or social media posts.</li>
+      </ul>
+      <p>
+        We will only place non-essential cookies (analytics, advertising and embedded content) on your device with your
+        consent. Before any such cookies are used, we will ask for consent through a cookie banner, and we will provide
+        a cookie settings link so you can change or withdraw your consent at any time. You can also block or delete
+        cookies through your browser settings. Blocking some cookies may affect how the website works.
+      </p>
+
+      <h2>6. Advertising</h2>
+      <p>
+        The website may display advertising, either sold directly by us or served through third-party advertising networks.
+        Advertising partners may use cookies and similar technologies to show adverts, limit how often you see the same
+        advert, measure performance and detect fraud.
       </p>
       <p>
-        You can also complain to the Information Commissioner's Office (ICO) at
+        Where you consent, advertising partners may use information about your visits to this and other websites to show
+        adverts that are more relevant to your interests. If you do not consent, you may still see adverts, but they will
+        not be personalised using cookies. Sponsored content and affiliate links will be clearly identified.
+      </p>
+      <p>
+        Advertising partners act as independent controllers for some of their processing and are responsible for it under
+        their own privacy policies. You can also manage interest-based advertising at
+        <a href="https://www.youronlinechoices.com/uk/" rel="noopener">youronlinechoices.com/uk</a>.
+      </p>
+
+      <h2>7. Contact forms and mailing lists</h2>
+      <p>
+        We may provide forms so you can contact us, make enquiries, submit content or join mailing lists, including lists
+        for particular divisions or topics. We will only use the information you submit for the purpose stated on the form.
+      </p>
+      <p>
+        We will only send you marketing emails if you have opted in. Every marketing email includes a link to unsubscribe,
+        and we will act on unsubscribe requests promptly. We may use a third-party email service provider to manage our
+        lists and send emails. That provider may record whether emails are opened and which links are clicked, so that we
+        can improve our communications.
+      </p>
+
+      <h2>8. Embedded content and links to other websites</h2>
+      <p>
+        Pages on this website may include embedded content from other websites, such as videos, images, maps, podcasts or
+        social media posts. Embedded content behaves in the same way as if you had visited the other website, and that
+        website may collect data about you, use cookies and track your interaction with the embedded content. Where
+        practical, we will not load such content until you have given consent.
+      </p>
+      <p>
+        The website also contains links to external websites, including retailers, membership platforms such as Patreon,
+        and social media. We are not responsible for the content or privacy practices of those websites. Please read their
+        privacy policies before providing any personal data.
+      </p>
+
+      <h2>9. Who we share personal data with</h2>
+      <p>We do not sell your personal data. We share it only where necessary, with:</p>
+      <ul>
+        <li><strong>Service providers acting on our behalf (processors)</strong>, including website hosting and security (Cloudflare), email hosting (IONOS), content management and code hosting (GitHub), and, where used, form, mailing-list, analytics and payment providers. They may only use personal data in line with our instructions.</li>
+        <li><strong>Advertising and analytics partners</strong>, in line with your cookie choices.</li>
+        <li><strong>Membership and payment platforms</strong> such as Patreon and Stripe, where you choose to support us or where we pay contributors.</li>
+        <li><strong>Professional advisers</strong>, such as accountants, auditors, lawyers and insurers.</li>
+        <li><strong>Law enforcement, regulators and other authorities</strong>, where the law requires it or to protect our rights, property or safety, or those of others.</li>
+        <li><strong>A buyer or successor</strong>, if all or part of our business is sold, merged or reorganised, under appropriate confidentiality terms.</li>
+      </ul>
+
+      <h2>10. International transfers</h2>
+      <p>
+        Some of our service providers and partners are based outside the UK, or process data outside the UK. Where personal
+        data is transferred outside the UK, we make sure it is protected by an adequacy regulation, the International Data
+        Transfer Agreement or the UK Addendum to the EU Standard Contractual Clauses, or another safeguard permitted by UK
+        data protection law.
+      </p>
+
+      <h2>11. How long we keep personal data</h2>
+      <ul>
+        <li><strong>Enquiries and correspondence:</strong> up to two years after our last contact, unless it becomes part of an ongoing relationship.</li>
+        <li><strong>Mailing-list data:</strong> until you unsubscribe. After that, we keep a minimal record so that we do not contact you again.</li>
+        <li><strong>Contributor and financial records:</strong> for six years after the end of the financial year they relate to, as required for tax and accounting purposes.</li>
+        <li><strong>Server logs and security data:</strong> for a short period, normally no longer than 90 days, unless needed to investigate an incident.</li>
+        <li><strong>Cookie data:</strong> for the periods described in our cookie settings.</li>
+      </ul>
+
+      <h2>12. How we protect personal data</h2>
+      <p>
+        We use appropriate technical and organisational measures to protect personal data, including encryption in transit,
+        access controls, two-factor authentication on our accounts and careful selection of service providers. No method of
+        transmission over the internet is completely secure, but we work to protect your information and will notify you
+        and the regulator of a personal data breach where the law requires it.
+      </p>
+
+      <h2>13. Children</h2>
+      <p>
+        Some of our content is written for families and younger readers. The website is not designed to collect personal
+        data from children, and we do not knowingly collect personal data from children under 13. Any form or mailing list
+        aimed at younger readers will be addressed to a parent or guardian. If you believe a child has given us personal
+        data, please contact us and we will delete it.
+      </p>
+
+      <h2>14. Your rights</h2>
+      <p>Under UK data protection law, you have the right to:</p>
+      <ul>
+        <li>be informed about how we use your personal data;</li>
+        <li>access the personal data we hold about you;</li>
+        <li>have inaccurate data corrected or incomplete data completed;</li>
+        <li>have your data erased in certain circumstances;</li>
+        <li>restrict how we use your data in certain circumstances;</li>
+        <li>receive your data in a portable format in certain circumstances;</li>
+        <li>object to our use of your data where we rely on legitimate interests, and object at any time to direct marketing; and</li>
+        <li>withdraw your consent at any time, where we rely on consent. This does not affect processing carried out before you withdrew it.</li>
+      </ul>
+      <p>
+        We do not make decisions about you based solely on automated processing that have legal or similarly significant
+        effects.
+      </p>
+      <p>
+        To exercise any of these rights, contact us at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. We will
+        respond within one month. We may need to verify your identity before acting on a request.
+      </p>
+
+      <h2>15. Complaints</h2>
+      <p>
+        If you have a concern, please contact us first so we can try to resolve it. You also have the right to complain to
+        the Information Commissioner's Office (ICO), the UK supervisory authority for data protection, at
         <a href="https://ico.org.uk/make-a-complaint/" rel="noopener">ico.org.uk</a> or on 0303 123 1113.
       </p>
 
-      <h2>Changes</h2>
-      <p>We'll post any changes to this policy on this page and update the date above.</p>
+      <h2>16. Changes to this policy</h2>
+      <p>
+        We may update this policy from time to time, for example when we introduce new features or services. The latest
+        version will always be on this page with the date it was last updated. Where changes are significant, we will
+        tell you more prominently.
+      </p>
     </div>
   </section>
 </BaseLayout>

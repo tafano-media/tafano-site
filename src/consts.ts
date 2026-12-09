@@ -7,6 +7,5 @@ export const COMPANY = {
   registeredOffice: '71-75 Shelton Street, Covent Garden, London, WC2H 9JQ, United Kingdom',
   jurisdiction: 'England and Wales',
 };
-// Set to the real public contact address before launch (Gate 3).
-// While empty, the site shows no email address and no contact form.
-export const CONTACT_EMAIL = '';
+// Public contact address, confirmed by Ahmed on 9 Dec 2026 (Gate 3).
+export const CONTACT_EMAIL = 'info@tafano.co.uk';
