@@ -1,4 +1,4 @@
-// The ten Tafano divisions. This is the single source of truth for division
+// The Tafano divisions. This is the single source of truth for division
 // metadata (name, colour, tone, URL). Division *page copy* lives in
 // src/content/divisions/*.md so it can be edited in the CMS, and every
 // list of publications is pulled from the `publications` collection by its

@@ -16,7 +16,7 @@ Tafano Community is where we share what's happening across the platform and cele
 
 ## What we cover
 
-- **Creator spotlights.** The writers, makers and filmmakers behind Tafano's ten divisions.
+- **Creator spotlights.** The writers, makers and filmmakers behind every Tafano division.
 - **Patreon updates.** News for members, and how membership supports creators.
 - **Platform milestones.** What we've shipped and what's next.
 - **Events.** Virtual summits, masterclasses and meetups as they're announced.
