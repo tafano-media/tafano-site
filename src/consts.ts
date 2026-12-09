@@ -1,6 +1,6 @@
 export const SITE_TITLE = 'Tafano';
 export const SITE_DESCRIPTION =
-  'Tafano is an independent, creator-first digital publishing platform with ten content divisions, from health and tech to cooking and arts & crafts.';
+  'Tafano is an independent, creator-first digital publishing platform with a growing family of content divisions, from health and tech to cooking and arts & crafts.';
 export const COMPANY = {
   name: 'TAFANO LTD',
   number: '16216115',
