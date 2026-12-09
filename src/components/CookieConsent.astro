@@ -1,0 +1,77 @@
+---
+// Cookie consent banner (UK GDPR / PECR).
+// - Nothing non-essential runs until the visitor opts in.
+// - "Reject all" is as prominent as "Accept all" and sits beside it.
+// - Choices can be changed at any time from the footer's "Cookie settings" link.
+// - The choice itself is stored in localStorage, which is strictly necessary.
+// Future analytics, advertising or embed code must be gated through
+// src/scripts/consent.ts; see the notes there.
+---
+
+<section id="cookie-consent" class="consent" aria-labelledby="consent-title" hidden>
+  <div class="container consent__inner">
+    <div class="consent__text">
+      <h2 id="consent-title" class="consent__title">Your cookie choices</h2>
+      <p>
+        We use strictly necessary cookies to keep this site secure. With your permission, we'd also like to use
+        cookies for analytics, advertising and embedded content such as videos. These stay off unless you turn them
+        on. You can change your choice at any time using "Cookie settings" at the bottom of every page.
+        See our <a href="/privacy-policy/">privacy policy</a> for details.
+      </p>
+    </div>
+
+    <form class="consent__prefs" id="consent-prefs" hidden>
+      <fieldset>
+        <legend>Choose which cookies to allow</legend>
+        <label class="consent__opt">
+          <input type="checkbox" checked disabled />
+          <span><strong>Strictly necessary</strong>: needed for security and to remember your choice. Always on.</span>
+        </label>
+        <label class="consent__opt">
+          <input type="checkbox" name="analytics" />
+          <span><strong>Analytics</strong>: help us understand how the site is used so we can improve it.</span>
+        </label>
+        <label class="consent__opt">
+          <input type="checkbox" name="advertising" />
+          <span><strong>Advertising</strong>: let us and our partners show and measure adverts, including personalised adverts.</span>
+        </label>
+        <label class="consent__opt">
+          <input type="checkbox" name="embeds" />
+          <span><strong>Embedded content</strong>: let third-party content such as videos and social posts load, which may set their own cookies.</span>
+        </label>
+      </fieldset>
+    </form>
+
+    <div class="consent__actions">
+      <button type="button" class="button" data-consent-action="accept">Accept all</button>
+      <button type="button" class="button" data-consent-action="reject">Reject all</button>
+      <button type="button" class="button button--ghost" data-consent-action="manage" aria-controls="consent-prefs" aria-expanded="false">Manage settings</button>
+      <button type="button" class="button button--ghost" data-consent-action="save" hidden>Save my choices</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initConsentBanner } from '../scripts/consent';
+  initConsentBanner();
+</script>
+
+<style>
+  .consent {
+    position: fixed; inset: auto 0 0 0; z-index: 50;
+    background: var(--paper); color: var(--ink);
+    border-top: 3px solid var(--brand); box-shadow: 0 -8px 24px rgb(26 20 32 / 12%);
+    max-height: 85vh; overflow-y: auto;
+  }
+  .consent[hidden], .consent [hidden] { display: none; }
+  .consent__inner { display: grid; gap: var(--space-2); padding-block: var(--space-3); }
+  .consent__title { font-size: var(--step-1); margin: 0 0 var(--space-1); }
+  .consent__text p { margin: 0; font-size: var(--step--1); max-width: 60rem; }
+  .consent__prefs fieldset { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--space-2); margin: 0; }
+  .consent__prefs legend { font-weight: 700; padding-inline: 0.25rem; }
+  .consent__opt { display: flex; gap: 0.6rem; align-items: flex-start; margin-block: 0.5rem; font-size: var(--step--1); }
+  .consent__opt input { margin-top: 0.25rem; inline-size: 1.1rem; block-size: 1.1rem; accent-color: var(--brand); }
+  .consent__actions { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+  .consent__actions .button { cursor: pointer; font: inherit; font-weight: 650; }
+  .consent__actions .button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+</style>
