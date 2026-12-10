@@ -11,6 +11,8 @@ pnpm run dev                     # local preview at http://localhost:4321
 pnpm run check                   # type and content checks
 pnpm run build                   # builds dist/ (site) and dist-cms/ (CMS)
 node scripts/check-dist.mjs      # security + accessibility rules on dist/
+pnpm run test                    # unit tests for the Drive importer
+pnpm run drive:layout            # print the Google Drive folder layout
 ```
 
 ## Where things live
@@ -23,6 +25,7 @@ node scripts/check-dist.mjs      # security + accessibility rules on dist/
 | Company details, contact email | `src/consts.ts` |
 | Security headers | `public/_headers` (site), `cms/public/_headers` (CMS) |
 | CMS configuration | `cms/public/config.yml` |
+| Google Drive workflow (folder layout, article format, import) | `docs/google-drive.md` |
 
 Division pages list publications by their `division` field only. Never
 hardcode article lists.

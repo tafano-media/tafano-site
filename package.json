@@ -12,7 +12,10 @@
     "build": "astro build && node scripts/build-cms.mjs",
     "preview": "astro preview",
     "check": "astro check",
-    "astro": "astro"
+    "astro": "astro",
+    "test": "node --test 'scripts/test/*.test.mjs'",
+    "drive:layout": "node scripts/drive-layout.mjs",
+    "import:drive": "node scripts/import-from-drive.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "7.3.10",
