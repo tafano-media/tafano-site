@@ -12,6 +12,12 @@ const path = Astro.url.pathname;
       <Image src={logo} alt="" width={52} height={52} loading="eager" />
       <span>Tafano</span>
     </a>
+    <div class="actions">
+    <button type="button" class="mode" data-theme-toggle aria-pressed="false" hidden>
+      <span class="visually-hidden">Dark theme</span>
+      <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" /><path d="M12 1.8v2.6M12 19.6v2.6M4.8 4.8l1.8 1.8M17.4 17.4l1.8 1.8M1.8 12h2.6M19.6 12h2.6M4.8 19.2l1.8-1.8M17.4 6.6l1.8-1.8" /></svg>
+      <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1Z" /></svg>
+    </button>
     <details class="menu">
       <summary><span class="visually-hidden">Open </span>Menu</summary>
       <nav aria-label="Primary">
@@ -33,18 +39,34 @@ const path = Astro.url.pathname;
         </ul>
       </nav>
     </details>
+    </div>
   </div>
 </header>
 
+<script>
+  import { initThemeToggle } from '../scripts/theme';
+  initThemeToggle();
+</script>
+
 <style>
-  .site-header { background: var(--brand); color: #fff; position: relative; z-index: 5; }
+  .site-header { background: var(--header-bg); color: #fff; position: relative; z-index: 5; }
   .bar { display: flex; align-items: center; justify-content: space-between; padding-block: 0.6rem; }
   .brand { display: flex; align-items: center; gap: 0.75rem; color: #fff; text-decoration: none; font-weight: 800; font-size: var(--step-1); letter-spacing: -0.01em; }
   .brand :global(img) { border-radius: 50%; background: #fff; }
+  .actions { display: flex; align-items: center; gap: 0.6rem; }
+  .mode { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; padding: 0; border-radius: 50%; border: 2px solid rgb(255 255 255 / 60%); background: transparent; color: #fff; cursor: pointer; }
+  .mode[hidden] { display: none; }
+  .mode:hover { background: rgb(255 255 255 / 12%); }
+  .mode:focus-visible { outline-color: #fff; }
+  .icon { grid-area: 1 / 1; width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.4s ease, opacity 0.3s ease; }
+  .moon { fill: currentColor; stroke: none; }
+  .mode[aria-pressed='true'] .sun, .mode[aria-pressed='false'] .moon { opacity: 0; transform: rotate(-90deg) scale(0.5); }
+  @media (prefers-reduced-motion: reduce) { .icon { transition: none; } }
   .menu summary { list-style: none; cursor: pointer; padding: 0.5rem 1rem; border: 2px solid rgb(255 255 255 / 60%); border-radius: 999px; font-weight: 650; }
   .menu summary::-webkit-details-marker { display: none; }
   .menu[open] summary { background: #fff; color: var(--brand-dark); }
-  .menu nav { position: absolute; right: var(--space-3); top: calc(100% - 0.25rem); background: #fff; color: var(--ink); border-radius: var(--radius); box-shadow: var(--shadow); padding: var(--space-3); width: min(24rem, calc(100vw - 2 * var(--space-3))); }
+  [data-theme='dark'] .menu[open] summary { color: #5e1b54; }
+  .menu nav { position: absolute; right: var(--space-3); top: calc(100% - 0.25rem); background: var(--surface); color: var(--ink); border-radius: var(--radius); box-shadow: var(--shadow); padding: var(--space-3); width: min(24rem, calc(100vw - 2 * var(--space-3))); }
   ul { list-style: none; margin: 0; padding: 0; }
   .links { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem; margin-bottom: var(--space-2); }
   .links a, .divisions a { display: flex; align-items: center; gap: 0.6rem; padding: 0.45rem 0.6rem; border-radius: 0.5rem; text-decoration: none; color: var(--ink); font-weight: 550; }

@@ -9,7 +9,10 @@ import { COMPANY, CONTACT_EMAIL } from '../consts';
       <h1>Contact us</h1>
       <p class="lede">Questions about creating with Tafano, partnerships, or something you've read? We'd like to hear from you.</p>
       {CONTACT_EMAIL ? (
-        <p>Email us at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> and we'll reply as soon as we can.</p>
+        <p>
+          Email us at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> and we'll reply as soon as we can.
+          <button type="button" class="copy" data-copy={CONTACT_EMAIL} data-copy-done="Email address copied" hidden>Copy address</button>
+        </p>
       ) : (
         <p>A dedicated contact address is being set up. In the meantime you can write to us at our registered office.</p>
       )}

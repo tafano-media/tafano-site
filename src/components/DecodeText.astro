@@ -1,0 +1,36 @@
+---
+// Heading whose letters "decode" from random glyphs into the real text on
+// page load. Screen readers get the plain text from aria-label; the letter
+// spans are hidden from them. Each scrambled glyph is drawn over its real
+// letter (which keeps its space), so the line never reflows.
+// Skipped entirely when the visitor prefers reduced motion.
+interface Props { text: string; as?: 'h1' | 'h2'; class?: string }
+const { text, as: Tag = 'h1', class: className } = Astro.props;
+const words = text.split(/(\s+)/);
+---
+
+<Tag class:list={[className]} aria-label={text}>
+  <span class="decode" aria-hidden="true" data-decode data-pending>{words.map((w) =>
+    /^\s+$/.test(w) ? ' ' : <span class="w">{[...w].map((ch) => <span class="c">{ch}</span>)}</span>
+  )}</span>
+</Tag>
+
+<script>
+  import { initDecode } from '../scripts/decode';
+  initDecode();
+</script>
+
+<style is:global>
+  .decode .w { display: inline-block; white-space: nowrap; }
+  .decode .c { position: relative; }
+  .decode .c.s { color: transparent; }
+  .decode .c.s::after { content: attr(data-g); position: absolute; left: 0; top: 0; opacity: 0.8; }
+  .decode .c.s::after { color: var(--accent-ink); }
+  .banner .decode .c.s::after { color: #fff; }
+  @media (prefers-reduced-motion: no-preference) {
+    /* Hide letters from first paint until the script takes over; if it never
+       runs, show them anyway after a moment. */
+    .js .decode[data-pending] .c { color: transparent; animation: decode-failsafe 0s 2s forwards; }
+    @keyframes decode-failsafe { to { color: inherit; } }
+  }
+</style>
