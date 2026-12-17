@@ -24,19 +24,19 @@
       <fieldset>
         <legend>Choose which cookies to allow</legend>
         <label class="consent__opt">
-          <input type="checkbox" checked disabled />
+          <span class="box"><input type="checkbox" checked disabled /><svg class="tick" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8.4l3 3 6-6.6" /></svg></span>
           <span><strong>Strictly necessary</strong>: needed for security and to remember your choice. Always on.</span>
         </label>
         <label class="consent__opt">
-          <input type="checkbox" name="analytics" />
+          <span class="box"><input type="checkbox" name="analytics" /><svg class="tick" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8.4l3 3 6-6.6" /></svg></span>
           <span><strong>Analytics</strong>: help us understand how the site is used so we can improve it.</span>
         </label>
         <label class="consent__opt">
-          <input type="checkbox" name="advertising" />
+          <span class="box"><input type="checkbox" name="advertising" /><svg class="tick" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8.4l3 3 6-6.6" /></svg></span>
           <span><strong>Advertising</strong>: let us and our partners show and measure adverts, including personalised adverts.</span>
         </label>
         <label class="consent__opt">
-          <input type="checkbox" name="embeds" />
+          <span class="box"><input type="checkbox" name="embeds" /><svg class="tick" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8.4l3 3 6-6.6" /></svg></span>
           <span><strong>Embedded content</strong>: let third-party content such as videos and social posts load, which may set their own cookies.</span>
         </label>
       </fieldset>
@@ -70,7 +70,24 @@
   .consent__prefs fieldset { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--space-2); margin: 0; }
   .consent__prefs legend { font-weight: 700; padding-inline: 0.25rem; }
   .consent__opt { display: flex; gap: 0.6rem; align-items: flex-start; margin-block: 0.5rem; font-size: var(--step--1); }
-  .consent__opt input { margin-top: 0.25rem; inline-size: 1.1rem; block-size: 1.1rem; accent-color: var(--brand); }
+  /* Custom checkbox with a tick that draws itself when checked. */
+  .box { position: relative; flex: none; display: grid; inline-size: 1.25rem; block-size: 1.25rem; margin-top: 0.2rem; }
+  .box input {
+    appearance: none; margin: 0; inline-size: 100%; block-size: 100%; grid-area: 1 / 1;
+    border: 2px solid var(--ink-soft); border-radius: 0.3rem; background: var(--surface); cursor: pointer;
+    transition: background-color 0.18s ease, border-color 0.18s ease;
+  }
+  .box input:checked { background: var(--brand); border-color: var(--brand); }
+  .box input:disabled { cursor: not-allowed; opacity: 0.65; }
+  .box input:focus-visible { outline: 3px solid var(--accent-ink); outline-offset: 2px; }
+  .tick { position: relative; grid-area: 1 / 1; inline-size: 100%; block-size: 100%; pointer-events: none; }
+  .tick path {
+    fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;
+    stroke-dasharray: 14; stroke-dashoffset: 14; transition: stroke-dashoffset 0.28s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  .box input:checked + .tick path { stroke-dashoffset: 0; transition-delay: 0.06s; }
+  @media (forced-colors: active) { .box input { appearance: auto; } .tick { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .box input, .tick path { transition: none; } }
   .consent__actions { display: flex; flex-wrap: wrap; gap: var(--space-1); }
   .consent__actions .button { cursor: pointer; font: inherit; font-weight: 650; }
   .consent__actions .button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }

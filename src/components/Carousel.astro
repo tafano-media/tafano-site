@@ -1,0 +1,75 @@
+---
+// Gallery carousel with a depth effect: the centred image sits forward and
+// the ones beside it tilt back and fade, driven purely by scroll position
+// (CSS scroll-driven animations, no JS per frame). Browsers without
+// scroll-driven animations, and visitors who prefer reduced motion, get a
+// plain snap-scrolling strip. Prev/next buttons and arrow keys also work.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props { items: { image: ImageMetadata; alt: string }[]; label?: string }
+const { items, label = 'Gallery' } = Astro.props;
+---
+
+<div class="carousel" role="region" aria-roledescription="carousel" aria-label={label} data-carousel>
+  <ul class="track" tabindex="0" aria-label={`${label} images, scroll sideways`}>
+    {items.map((g, i) => (
+      <li class="slide" role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${items.length}`}>
+        <Image src={g.image} alt={g.alt} width={560} height={560} />
+      </li>
+    ))}
+  </ul>
+  {items.length > 1 && (
+    <div class="nav" data-carousel-nav hidden>
+      <button type="button" class="arrow" data-dir="-1" aria-label="Previous image">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" /></svg>
+      </button>
+      <button type="button" class="arrow" data-dir="1" aria-label="Next image">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" /></svg>
+      </button>
+    </div>
+  )}
+</div>
+
+<script>
+  import { initCarousels } from '../scripts/carousel';
+  initCarousels();
+</script>
+
+<style>
+  .carousel { --slide: min(72vw, 24rem); position: relative; }
+  .track {
+    list-style: none; margin: 0; display: flex; gap: var(--space-2);
+    overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    padding: var(--space-3) calc(50% - var(--slide) / 2);
+    scrollbar-width: none;
+  }
+  .track::-webkit-scrollbar { display: none; }
+  .track:focus-visible { outline: 3px solid var(--accent-ink); outline-offset: 4px; border-radius: var(--radius); }
+  .slide { flex: 0 0 var(--slide); scroll-snap-align: center; perspective: 900px; }
+  .slide :global(img) { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .track { scroll-behavior: smooth; }
+    @supports (animation-timeline: view()) {
+      .slide :global(img) { animation: depth linear both; }
+      /* Kept in its own, more specific rule so the minifier can't fold the
+         timeline into the animation shorthand, which Chrome would reject. */
+      .track .slide :global(img) { animation-timeline: view(inline); }
+      @keyframes depth {
+        0%   { transform: rotateY(32deg) scale(0.78); opacity: 0.45; filter: saturate(0.6); }
+        50%  { transform: none; opacity: 1; filter: none; }
+        100% { transform: rotateY(-32deg) scale(0.78); opacity: 0.45; filter: saturate(0.6); }
+      }
+    }
+  }
+
+  .nav { display: flex; justify-content: center; gap: var(--space-2); }
+  .nav[hidden] { display: none; }
+  .arrow {
+    display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; cursor: pointer;
+    border-radius: 50%; border: 2px solid var(--accent-ink); background: var(--surface); color: var(--accent-ink);
+  }
+  .arrow:disabled { opacity: 0.35; cursor: default; }
+  .arrow svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+</style>

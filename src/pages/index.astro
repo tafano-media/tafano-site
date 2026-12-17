@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import DecodeText from '../components/DecodeText.astro';
 import DivisionGrid from '../components/DivisionGrid.astro';
 import PublicationList from '../components/PublicationList.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -22,7 +23,7 @@ const jsonLd = {
     <div class="container hero-inner">
       <div>
         <p class="eyebrow">Many voices. One home for creators.</p>
-        <h1>Empowering creators across every kind of story</h1>
+        <DecodeText text="Empowering creators across every kind of story" />
         <p class="lede">
           Tafano is an independent publishing platform where each division has its own voice, and creators share
           one back office for publishing, legal and monetisation.
@@ -83,7 +84,7 @@ const jsonLd = {
 </BaseLayout>
 
 <style>
-  .hero { background: linear-gradient(160deg, var(--brand-tint), #fff 70%); padding-block: var(--space-5); }
+  .hero { background: linear-gradient(160deg, var(--brand-tint), var(--hero-fade) 70%); padding-block: var(--space-5); }
   .hero-inner { display: grid; gap: var(--space-4); align-items: center; grid-template-columns: 1fr; }
   @media (min-width: 52rem) { .hero-inner { grid-template-columns: 1.2fr 1fr; } }
   @media (max-width: 51.99rem) { .hero :global(.hero-img) { display: none; } }
@@ -92,5 +93,5 @@ const jsonLd = {
   .featured { display: grid; gap: var(--space-4); align-items: center; grid-template-columns: 1fr; }
   @media (min-width: 48rem) { .featured { grid-template-columns: minmax(14rem, 22rem) 1fr; } }
   .featured :global(img) { border-radius: var(--radius); box-shadow: var(--shadow); }
-  .why h3 { font-size: var(--step-1); color: var(--brand-dark); }
+  .why h3 { font-size: var(--step-1); color: var(--heading-soft); }
 </style>

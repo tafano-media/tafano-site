@@ -12,6 +12,8 @@
 // The choice is kept in localStorage (strictly necessary, no consent needed)
 // and is asked for again after CONSENT_MAX_AGE_DAYS or when CONSENT_VERSION changes.
 
+import { toast } from './toast';
+
 export type Category = 'analytics' | 'advertising' | 'embeds';
 export type Consent = Record<Category, boolean> & { version: number; timestamp: string };
 
@@ -110,6 +112,7 @@ export function initConsentBanner(): void {
     banner.hidden = true;
     showPrefs(false);
     applyConsent(c);
+    toast('Cookie choices saved');
   };
 
   const all = (v: boolean) => Object.fromEntries(CATEGORIES.map((k) => [k, v])) as Record<Category, boolean>;

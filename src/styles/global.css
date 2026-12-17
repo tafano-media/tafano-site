@@ -16,6 +16,12 @@
   --paper-soft: #faf7fb;
   --line: #e6dfe9;
   --accent: var(--brand);
+  --surface: #ffffff;
+  --footer-bg: #1a1420;
+  --header-bg: var(--brand);
+  --hero-fade: #ffffff;
+  --heading-soft: var(--brand-dark);
+  color-scheme: light;
 
   --font: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --step--1: clamp(0.85rem, 0.82rem + 0.15vw, 0.95rem);
@@ -37,6 +43,35 @@
   --max: 72rem;
   --measure: 42rem;
 }
+
+/*
+  Dark theme. Chosen with the header toggle (stored as 'tafano-theme' in
+  localStorage) or, until the visitor picks, from the OS setting.
+  public/theme-init.js sets data-theme on <html> before first paint.
+*/
+:root[data-theme='dark'] {
+  --brand-tint: #3a2236;
+  --ink: #eee8f1;
+  --ink-soft: #bdb2c4;
+  --paper: #16121a;
+  --paper-soft: #1e1924;
+  --line: #3a3241;
+  --surface: #221c28;
+  --footer-bg: #0d0a10;
+  --header-bg: #5e1b54;
+  --hero-fade: #16121a;
+  --heading-soft: #e7a6dc;
+  --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 24px rgb(0 0 0 / 35%);
+  color-scheme: dark;
+}
+
+/*
+  --accent-ink is the accent for text and outlines. Division accents are
+  dark, so in the dark theme it is lightened to stay readable. It is
+  redeclared on every theme-* wrapper so it follows that wrapper's accent.
+*/
+:root, [class*='theme-'] { --accent-ink: var(--accent); }
+[data-theme='dark'], [data-theme='dark'] [class*='theme-'] { --accent-ink: color-mix(in oklab, var(--accent) 45%, white); }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -62,9 +97,9 @@ h3 { font-size: var(--step-2); }
 h4 { font-size: var(--step-1); }
 p { margin: 0 0 var(--space-2); }
 
-a { color: var(--accent); text-underline-offset: 0.15em; }
+a { color: var(--accent-ink); text-underline-offset: 0.15em; }
 a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+:focus-visible { outline: 3px solid var(--accent-ink); outline-offset: 3px; border-radius: 4px; }
 
 img { max-width: 100%; height: auto; display: block; }
 
@@ -72,11 +107,11 @@ img { max-width: 100%; height: auto; display: block; }
 .narrow { width: min(100% - 2 * var(--space-3), var(--measure)); margin-inline: auto; }
 .section { padding-block: var(--space-5); }
 .section--tint { background: var(--paper-soft); }
-.eyebrow { text-transform: uppercase; letter-spacing: 0.08em; font-size: var(--step--1); font-weight: 700; color: var(--accent); margin-bottom: var(--space-1); }
+.eyebrow { text-transform: uppercase; letter-spacing: 0.08em; font-size: var(--step--1); font-weight: 700; color: var(--accent-ink); margin-bottom: var(--space-1); }
 .lede { font-size: var(--step-1); color: var(--ink-soft); max-width: var(--measure); }
 .muted { color: var(--ink-soft); }
 
-.skip-link { position: absolute; left: -999px; top: 0; background: var(--ink); color: #fff; padding: var(--space-1) var(--space-2); z-index: 10; }
+.skip-link { position: absolute; left: -999px; top: 0; background: var(--footer-bg); color: #fff; padding: var(--space-1) var(--space-2); z-index: 10; }
 .skip-link:focus { left: var(--space-2); }
 
 .button {
@@ -85,7 +120,13 @@ img { max-width: 100%; height: auto; display: block; }
   border: 2px solid var(--accent);
 }
 .button:hover { filter: brightness(1.12); }
-.button--ghost { background: transparent; color: var(--accent); }
+.copy:not(.button) {
+  margin-left: 0.4rem; padding: 0.15rem 0.7rem; border-radius: 999px; cursor: pointer;
+  font: inherit; font-size: var(--step--1); font-weight: 650;
+  background: transparent; color: var(--accent-ink); border: 1.5px solid currentColor;
+}
+.copy[hidden] { display: none; }
+.button--ghost { background: transparent; color: var(--accent-ink); border-color: var(--accent-ink); }
 
 .grid { display: grid; gap: var(--space-3); }
 .grid--3 { grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); }
@@ -97,9 +138,14 @@ img { max-width: 100%; height: auto; display: block; }
 .prose h3 { font-size: var(--step-1); margin-top: var(--space-3); }
 .prose ul, .prose ol { padding-left: 1.25rem; margin: 0 0 var(--space-2); }
 .prose li { margin-bottom: 0.4rem; }
-.prose blockquote { margin: var(--space-3) 0; padding-left: var(--space-2); border-left: 4px solid var(--accent); color: var(--ink-soft); }
+.prose blockquote { margin: var(--space-3) 0; padding-left: var(--space-2); border-left: 4px solid var(--accent-ink); color: var(--ink-soft); }
 .prose img { border-radius: var(--radius); margin-block: var(--space-3); }
 .prose table { border-collapse: collapse; width: 100%; margin-block: var(--space-3); }
 .prose th, .prose td { border: 1px solid var(--line); padding: 0.5rem 0.75rem; text-align: left; }
 
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Theme wipe (src/scripts/theme.ts): the new theme is revealed by a growing
+   circle, so the default cross-fade is switched off for that transition only. */
+html.theme-wipe::view-transition-old(root),
+html.theme-wipe::view-transition-new(root) { animation: none; mix-blend-mode: normal; }

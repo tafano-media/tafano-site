@@ -1,0 +1,65 @@
+---
+// Live region for toast notifications. Toasts are added by
+// src/scripts/toast.ts; this component only provides the container and styles.
+---
+
+<div class="toasts" id="toasts" role="status" aria-live="polite" aria-atomic="false"></div>
+
+<script>
+  import { initCopyButtons } from '../scripts/toast';
+  initCopyButtons();
+</script>
+
+<style is:global>
+  .toasts {
+    position: fixed; z-index: 60; inset: auto 0 var(--space-2) 0;
+    display: flex; flex-direction: column; align-items: center;
+    pointer-events: none; padding-inline: var(--space-2);
+  }
+  @media (min-width: 40rem) { .toasts { inset: auto var(--space-3) var(--space-3) auto; align-items: flex-end; padding: 0; } }
+
+  /* Each toast sits in a grid row that grows from 0fr, so the stack slides
+     up smoothly when one arrives and closes the gap when one leaves. */
+  .toast-slot { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.32s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .toast-slot.is-in { grid-template-rows: 1fr; }
+  .toast-slot.is-out { grid-template-rows: 0fr; transition-delay: 0.12s; }
+  .toast-slot > div { min-height: 0; overflow: hidden; overflow: clip; overflow-clip-margin: 1.5rem; }
+
+  .toast {
+    pointer-events: auto; margin-top: 0.5rem;
+    display: flex; align-items: center; gap: 0.7rem;
+    max-width: min(26rem, calc(100vw - 2 * var(--space-2)));
+    padding: 0.7rem 0.6rem 0.7rem 0.9rem;
+    background: var(--surface); color: var(--ink);
+    border: 1px solid var(--line); border-left: 4px solid var(--brand);
+    border-radius: var(--radius); box-shadow: var(--shadow);
+    font-size: var(--step--1); font-weight: 550;
+    opacity: 0; transform: translateY(0.75rem) scale(0.96);
+    transition: opacity 0.25s ease, transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .is-in .toast { opacity: 1; transform: none; }
+  .is-out .toast { opacity: 0; transform: translateX(1.5rem) scale(0.96); }
+  .toast--error { border-left-color: #b3261e; }
+
+  .toast__icon { flex: none; width: 1.4rem; height: 1.4rem; }
+  .toast__icon circle { fill: var(--brand); }
+  .toast--error .toast__icon circle { fill: #b3261e; }
+  .toast__icon path { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Checkmark draw: the tick's stroke is "drawn" by animating its dash offset. */
+  .toast__tick { stroke-dasharray: 16; stroke-dashoffset: 16; }
+  .is-in .toast__tick { animation: tick-draw 0.38s 0.18s cubic-bezier(0.65, 0, 0.35, 1) forwards; }
+  @keyframes tick-draw { to { stroke-dashoffset: 0; } }
+
+  .toast__close {
+    flex: none; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; margin-left: auto;
+    border: 0; border-radius: 50%; background: transparent; color: var(--ink-soft); cursor: pointer; font: inherit; font-size: 1.2rem; line-height: 1;
+  }
+  .toast__close:hover { background: var(--paper-soft); color: var(--ink); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .toast-slot, .toast { transition: none; }
+    .toast { transform: none; }
+    .toast__tick, .is-in .toast__tick { animation: none; stroke-dashoffset: 0; }
+  }
+</style>
